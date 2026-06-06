@@ -1,0 +1,129 @@
+/* ============ DESIGN TOKENS ============ */
+:root {
+  --accent-h: 248;
+  --accent: oklch(0.62 0.17 var(--accent-h));
+  --accent-soft: oklch(0.62 0.17 var(--accent-h) / 0.14);
+  --accent-line: oklch(0.62 0.17 var(--accent-h) / 0.34);
+  --accent-fg: oklch(0.97 0.02 var(--accent-h));
+
+  /* status hues */
+  --ok: oklch(0.72 0.16 152);
+  --info: oklch(0.68 0.14 240);
+  --warn: oklch(0.78 0.15 78);
+  --risk: oklch(0.66 0.19 25);
+  --muted-status: oklch(0.66 0.02 260);
+  --violet: oklch(0.66 0.18 300);
+
+  --font-ui: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  --tap: 0ms;
+}
+html[data-accent="blue"]   { --accent-h: 248; }
+html[data-accent="red"]    { --accent-h: 27;  }
+html[data-accent="green"]  { --accent-h: 152; }
+html[data-accent="violet"] { --accent-h: 295; }
+html[data-accent="orange"] { --accent-h: 52;  }
+
+/* ----- DARK (default) ----- */
+html[data-theme="dark"] {
+  --bg: oklch(0.16 0.006 264);
+  --bg-2: oklch(0.185 0.007 264);
+  --surface: oklch(0.205 0.008 264);
+  --surface-2: oklch(0.235 0.009 264);
+  --surface-hi: oklch(0.27 0.01 264);
+  --line: oklch(1 0 0 / 0.08);
+  --line-2: oklch(1 0 0 / 0.13);
+  --text: oklch(0.97 0.004 264);
+  --text-2: oklch(0.78 0.008 264);
+  --text-3: oklch(0.62 0.01 264);
+  --text-4: oklch(0.5 0.01 264);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 30px rgba(0,0,0,.32);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --track: oklch(1 0 0 / 0.09);
+  color-scheme: dark;
+}
+/* ----- LIGHT ----- */
+html[data-theme="light"] {
+  --bg: oklch(0.975 0.003 264);
+  --bg-2: oklch(0.955 0.004 264);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.985 0.003 264);
+  --surface-hi: oklch(0.96 0.004 264);
+  --line: oklch(0 0 0 / 0.09);
+  --line-2: oklch(0 0 0 / 0.14);
+  --text: oklch(0.24 0.01 264);
+  --text-2: oklch(0.42 0.012 264);
+  --text-3: oklch(0.56 0.012 264);
+  --text-4: oklch(0.68 0.01 264);
+  --shadow: 0 1px 2px rgba(20,22,30,.06), 0 10px 30px rgba(20,22,30,.07);
+  --shadow-sm: 0 1px 2px rgba(20,22,30,.05);
+  --track: oklch(0 0 0 / 0.08);
+  color-scheme: light;
+}
+
+/* ----- DENSITY ----- */
+html[data-density="cozy"]    { --gap: 20px; --pad: 20px; --row: 13px; --fs: 14.5px; --fs-sm: 12.75px; --h1: 30px; --card-pad: 22px; }
+html[data-density="compact"] { --gap: 12px; --pad: 13px; --row: 8px;  --fs: 13.5px; --fs-sm: 12px;    --h1: 25px; --card-pad: 15px; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-soft); }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+input, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { text-wrap: pretty; }
+h2 { white-space: nowrap; }
+
+/* scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--track); border-radius: 20px; border: 3px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--text-4); background-clip: content-box; }
+
+/* ============ UTILITIES ============ */
+.mono { font-family: var(--font-mono); font-feature-settings: "zero" 1; letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; }
+.app-root { display: flex; height: 100vh; overflow: hidden; }
+
+/* generic transitions for hover feel */
+.hov { transition: background .14s ease, border-color .14s ease, color .14s ease, transform .14s ease, box-shadow .14s ease; }
+
+/* placeholder image */
+.ph {
+  background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 9px);
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-4); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+  border-radius: var(--r-md);
+}
+
+@keyframes fadeUp { from { transform: translateY(10px); } to { transform: translateY(0); } }
+@keyframes fadeIn { from { transform: translateY(4px); } to { transform: translateY(0); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes growBar { from { opacity: .35; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Entrance animations move only — content is never hidden, so a paused/printed
+   frame still shows everything (avoids stuck-at-opacity-0 in capture/PDF). */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up { animation: fadeUp .42s cubic-bezier(.22,.61,.36,1) both; }
+  .fade-in { animation: fadeIn .3s ease both; }
+}
+
+/* focus ring */
+.ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
